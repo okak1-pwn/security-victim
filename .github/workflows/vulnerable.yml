@@ -1,0 +1,13 @@
+name: Vulnerable PR Check
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  check-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Repo Name
+        run: |
+          echo "Checking repo: ${{ github.event.pull_request.head.repo.full_name }}"
+          [[ "${{ github.event.pull_request.head.repo.full_name }}" == "okak1-pwn/security-victim" ]] || exit 1
